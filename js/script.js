@@ -119,5 +119,25 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
+        function handleSubmit(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData);
+
+        try {
+            alert(currentLang === 'es'
+                ? '¡Mensaje enviado correctamente! Te responderé pronto.'
+                : 'Message sent successfully! I will respond soon.'
+            );
+            event.target.reset();
+        } catch (error) {
+            console.error('Error en el envío del formulario:', error);
+            alert(currentLang === 'es'
+                ? 'Hubo un error al enviar el mensaje. Intenta de nuevo.'
+                : 'There was an error sending the message. Please try again.'
+            );
+        }
+    }
+
 
 });
