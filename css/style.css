@@ -3,3 +3,21 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+:root {
+    --primary-color: #2b2d42;
+    --text-primary: #d1d5db;
+    --text-secondary: #9ca3af;
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --border-color: #374151;
+    --accent-color: #6b7280;
+    --bg-nav: rgba(17, 24, 39, 0.95);
+    --icon-fill: #d1d5db;
+    --highlight-border: #4b5563;
+    --lang-color: #ffffff;
+    --cursor-fill-dark: #363B3E;
+    --cursor-stroke-dark: #ffffff;
+    --cursor-fill-light: #9ca3af;
+    --cursor-stroke-light: #1f2937;
+}
