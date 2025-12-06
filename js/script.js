@@ -139,5 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-
+        setTimeout(() => {
+        document.querySelector('.hero').classList.add('fade-in');
+    }, 100);
 });
