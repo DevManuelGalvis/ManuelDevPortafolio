@@ -45,4 +45,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     themeToggle.addEventListener('click', toggleTheme);
 
+        const langToggle = document.querySelector('.lang-toggle');
+    let currentLang = localStorage.getItem('language') || 'es';
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        langToggle.textContent = currentLang.toUpperCase();
+
+        document.querySelectorAll('[data-lang-es]').forEach(element => {
+            element.textContent = element.getAttribute(`data-lang-${currentLang}`);
+        });
+
+        document.documentElement.lang = currentLang;
+        localStorage.setItem('language', currentLang);
+    }
+
 });
