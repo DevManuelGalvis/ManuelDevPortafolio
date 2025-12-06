@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         body.setAttribute('data-theme', currentTheme);
 
+        // Actualizar íconos de tema
         themeIcon.src = currentTheme === 'dark' ? 'assets/moon.svg' : 'assets/sun.svg';
         themeIcon.alt = currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
         themeIcon.onerror = () => {
@@ -16,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
             themeIcon.onerror = null;
         };
 
+        // Actualizar logo
         const newLogoSrc = currentTheme === 'dark' ? 'assets/logoo-oscuro.png' : 'assets/logo.png';
         if (logoImg.src !== newLogoSrc) {
             logoImg.src = newLogoSrc;
@@ -29,47 +31,43 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('theme', currentTheme);
     }
 
-        const savedTheme = localStorage.getItem('theme') || 'dark';
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
     body.setAttribute('data-theme', savedTheme);
-
     themeIcon.src = savedTheme === 'dark' ? 'assets/moon.svg' : 'assets/sun.svg';
     themeIcon.alt = savedTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
-
     logoImg.src = savedTheme === 'dark' ? 'assets/logoo-oscuro.png' : 'assets/logo.png';
     logoImg.alt = 'Logo';
-
     logoImg.onerror = () => {
         logoImg.src = 'https://via.placeholder.com/40';
         logoImg.onerror = null;
     };
-
     themeToggle.addEventListener('click', toggleTheme);
 
-        const langToggle = document.querySelector('.lang-toggle');
+    // Language management
+    const langToggle = document.querySelector('.lang-toggle');
     let currentLang = localStorage.getItem('language') || 'es';
 
     function toggleLanguage() {
         currentLang = currentLang === 'es' ? 'en' : 'es';
         langToggle.textContent = currentLang.toUpperCase();
-
         document.querySelectorAll('[data-lang-es]').forEach(element => {
             element.textContent = element.getAttribute(`data-lang-${currentLang}`);
         });
-
         document.documentElement.lang = currentLang;
         localStorage.setItem('language', currentLang);
     }
 
+    // Load saved language
     langToggle.textContent = currentLang.toUpperCase();
-
     document.querySelectorAll('[data-lang-es]').forEach(element => {
         element.textContent = element.getAttribute(`data-lang-${currentLang}`);
     });
-
     document.documentElement.lang = currentLang;
     langToggle.addEventListener('click', toggleLanguage);
 
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    // Smooth scrolling para navegación
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
@@ -82,7 +80,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-        window.addEventListener('scroll', function () {
+    // Navegación activa
+    window.addEventListener('scroll', function () {
         const sections = document.querySelectorAll('.section');
         const navLinks = document.querySelectorAll('.nav-link');
 
@@ -102,7 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-        const observerOptions = {
+    // Animaciones on scroll
+    const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -100px 0px'
     };
@@ -119,27 +119,22 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
-        function handleSubmit(event) {
+    // Manejo del formulario
+    function handleSubmit(event) {
         event.preventDefault();
         const formData = new FormData(event.target);
         const data = Object.fromEntries(formData);
-
         try {
-            alert(currentLang === 'es'
-                ? '¡Mensaje enviado correctamente! Te responderé pronto.'
-                : 'Message sent successfully! I will respond soon.'
-            );
+            alert(currentLang === 'es' ? '¡Mensaje enviado correctamente! Te responderé pronto.' : 'Message sent successfully! I will respond soon.');
             event.target.reset();
         } catch (error) {
             console.error('Error en el envío del formulario:', error);
-            alert(currentLang === 'es'
-                ? 'Hubo un error al enviar el mensaje. Intenta de nuevo.'
-                : 'There was an error sending the message. Please try again.'
-            );
+            alert(currentLang === 'es' ? 'Hubo un error al enviar el mensaje. Intenta de nuevo.' : 'There was an error sending the message. Please try again.');
         }
     }
 
-        setTimeout(() => {
+    // Efectos adicionales
+    setTimeout(() => {
         document.querySelector('.hero').classList.add('fade-in');
     }, 100);
 });
