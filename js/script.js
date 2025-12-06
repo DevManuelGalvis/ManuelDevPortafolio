@@ -60,4 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('language', currentLang);
     }
 
+    langToggle.textContent = currentLang.toUpperCase();
+
+    document.querySelectorAll('[data-lang-es]').forEach(element => {
+        element.textContent = element.getAttribute(`data-lang-${currentLang}`);
+    });
+
+    document.documentElement.lang = currentLang;
+    langToggle.addEventListener('click', toggleLanguage);
+
 });
