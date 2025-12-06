@@ -21,3 +21,21 @@
     --cursor-fill-light: #9ca3af;
     --cursor-stroke-light: #1f2937;
 }
+
+[data-theme="light"] {
+    --primary-color: #4b5e8a;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-primary: #f9fafb;
+    --bg-secondary: #e5e7eb;
+    --border-color: #d1d5db;
+    --accent-color: #9ca3af;
+    --bg-nav: rgba(249, 250, 251, 0.95);
+    --icon-fill: #1f2937;
+    --highlight-border: #6b7280;
+    --lang-color: #1f2937;
+    --cursor-fill-dark: #9ca3af;
+    --cursor-stroke-dark: #1f2937;
+    --cursor-fill-light: #6ca3af;
+    --cursor-stroke-light: #4b5e8a;
+}
