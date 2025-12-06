@@ -53,3 +53,18 @@ body {
 [data-theme="light"] body {
     cursor: url("data:image/svg+xml,%3Csvg width='33' height='33' ... %3C/svg%3E"), auto;
 }
+
+body *,
+button,
+a,
+.cta-button,
+.theme-toggle,
+.lang-toggle,
+.social-link,
+.submit-btn,
+.project-link,
+.skill-tag,
+.timeline-content,
+.project-card {
+    cursor: inherit !important;
+}
