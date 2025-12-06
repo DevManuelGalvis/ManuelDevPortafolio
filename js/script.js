@@ -29,4 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('theme', currentTheme);
     }
 
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-theme', savedTheme);
+
+    themeIcon.src = savedTheme === 'dark' ? 'assets/moon.svg' : 'assets/sun.svg';
+    themeIcon.alt = savedTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+
+    logoImg.src = savedTheme === 'dark' ? 'assets/logoo-oscuro.png' : 'assets/logo.png';
+    logoImg.alt = 'Logo';
+
+    logoImg.onerror = () => {
+        logoImg.src = 'https://via.placeholder.com/40';
+        logoImg.onerror = null;
+    };
+
+    themeToggle.addEventListener('click', toggleTheme);
+
 });
