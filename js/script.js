@@ -4,4 +4,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeIcon = document.querySelector('.theme-icon');
     const logoImg = document.querySelector('.logo-img');
     const body = document.body;
+
+    function toggleTheme() {
+        const currentTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', currentTheme);
+
+        themeIcon.src = currentTheme === 'dark' ? 'assets/moon.svg' : 'assets/sun.svg';
+        themeIcon.alt = currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+        themeIcon.onerror = () => {
+            themeIcon.src = 'https://via.placeholder.com/24';
+            themeIcon.onerror = null;
+        };
+
+        const newLogoSrc = currentTheme === 'dark' ? 'assets/logoo-oscuro.png' : 'assets/logo.png';
+        if (logoImg.src !== newLogoSrc) {
+            logoImg.src = newLogoSrc;
+            logoImg.alt = 'Logo';
+            logoImg.onerror = () => {
+                logoImg.src = 'https://via.placeholder.com/40';
+                logoImg.onerror = null;
+            };
+        }
+
+        localStorage.setItem('theme', currentTheme);
+    }
+
 });
