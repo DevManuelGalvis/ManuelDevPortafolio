@@ -175,3 +175,22 @@ nav {
 .lang-toggle:hover {
     transform: scale(1.1);
 }
+
+main {
+    margin-top: 70px;
+}
+
+.section {
+    min-height: 100vh;
+    padding: 4rem 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+}
